@@ -51,4 +51,16 @@ class Circle(Shape):
 
 
 class Triangle(Shape):
-    pass
+    def __init__(self, x1, y1, x2, y2, x3, y3, shape_id):
+        super().__init__(shape_id)
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2
+        self.x3 = x3
+        self.y3 = y3
+
+    def __str__(self):
+        return (f"{self.id}: Triangle(x1={self.x1}, y1={self.y1},"
+                f"x2={self.x2}, y2={self.y2},"
+                f"x3={self.x3}, y3={self.y3}")
