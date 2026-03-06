@@ -63,4 +63,4 @@ class Triangle(Shape):
     def __str__(self):
         return (f"{self.id}: Triangle(x1={self.x1}, y1={self.y1},"
                 f"x2={self.x2}, y2={self.y2},"
-                f"x3={self.x3}, y3={self.y3}")
+                f"x3={self.x3}, y3={self.y3})")
