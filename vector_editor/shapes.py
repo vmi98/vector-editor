@@ -40,7 +40,14 @@ class Square(Shape):
 
 
 class Circle(Shape):
-    pass
+    def __init__(self, x, y, radius, shape_id):
+        super().__init__(shape_id)
+        self.x = x
+        self.y = y
+        self.radius = radius
+
+    def __str__(self):
+        return f"{self.id}: Circle(x={self.x}, y={self.y}, radius={self.radius})"
 
 
 class Triangle(Shape):
