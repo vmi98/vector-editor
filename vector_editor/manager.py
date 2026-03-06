@@ -10,24 +10,30 @@ class ShapeManager:
         id = self.next_id
         shape = args[0]
         try:
-            shapes = {"point": Point(args[1], args[2], id),
-                      "line": Line(args[1], args[2], args[3], args[4], id),
-                      "square": Square(args[1], args[2], args[3], id),
-                      "circle": Circle(args[1], args[2], args[3], id),
-                      "triangle": Triangle(args[1], args[2], args[3],
-                                           args[4], args[5], args[6], id)}
-            shape_created = shapes.get(shape)
-        except IndexError:
-            return f"Missing arguments for {shape}. Check required parameters."
+            args = [float(arg) for arg in args[1:]]
+            shapes = {"point": lambda: Point(args[0], args[1], id),
+                      "line": lambda: Line(args[0], args[1], args[2], args[3], id),
+                      "square": lambda: Square(args[0], args[1], args[2], id),
+                      "circle": lambda: Circle(args[0], args[1], args[2], id),
+                      "triangle": lambda: Triangle(args[0], args[1], args[2],
+                                                   args[3], args[4], args[5], id)}
+            constructor = shapes.get(shape)
 
-        if shape_created is None:
-            return "Unknown shape"
+            if constructor is None:
+                return "Unknown shape"
+
+            shape_created = constructor()
+
+        except (IndexError, ValueError):
+            return f"Missing or invalid arguments for {shape}. Check required parameters."
 
         self.shapes.append(shape_created)
         self.next_id += 1
         return shape_created
 
-    def list(self, args):
+    def list(self):
+        if not self.shapes:
+            return "No shapes"
         return self.shapes
 
     def delete(self, args):
