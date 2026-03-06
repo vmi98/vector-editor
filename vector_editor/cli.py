@@ -36,11 +36,11 @@ class CLI:
         if not shapes:
             print("No shapes")
 
-        for shape in shapes:
+        for shape in list(shapes.values()):
             print(shape)
 
     def delete(self, args):
-        return self.manager.delete(args)
+        print(self.manager.delete(args))
 
     def exit(self, args=None):
         raise SystemExit

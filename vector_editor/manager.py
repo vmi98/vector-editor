@@ -3,7 +3,7 @@ from vector_editor.shapes import Point, Line, Square, Circle, Triangle
 
 class ShapeManager:
     def __init__(self):
-        self.shapes = []
+        self.shapes = {}
         self.next_id = 0
 
     def add(self, args):
@@ -27,7 +27,7 @@ class ShapeManager:
         except (IndexError, ValueError):
             return f"Missing or invalid arguments for {shape}. Check required parameters."
 
-        self.shapes.append(shape_created)
+        self.shapes[id] = shape_created
         self.next_id += 1
         return shape_created
 
@@ -35,5 +35,8 @@ class ShapeManager:
         return self.shapes
 
     def delete(self, args):
-        shape_id = args[0]
-        self.shapes = [shape for shape in self.shapes if shape_id != shape.id]
+        shape_id = int(args[0])
+        if shape_id not in self.shapes:
+            return f"No shape with id {shape_id}"
+        del self.shapes[shape_id]
+        return f"Shape {shape_id} deleted"
