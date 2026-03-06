@@ -17,11 +17,11 @@ class Point(Shape):
 
 
 class Line(Shape):
-    def __init__(self, x1, x2, y1, y2, shape_id):
+    def __init__(self, x1, y1, x2, y2, shape_id):
         super().__init__(shape_id)
         self.x1 = x1
-        self.x2 = x2
         self.y1 = y1
+        self.x2 = x2
         self.y2 = y2
 
     def __str__(self):
