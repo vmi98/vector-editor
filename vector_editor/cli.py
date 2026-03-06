@@ -28,10 +28,15 @@ class CLI:
             handler(args)
 
     def create(self, args):
-        return self.manager.add(args)
+        shape_created = self.manager.add(args)
+        print(shape_created)
 
     def list(self, args=None):
-        for shape in self.manager.list():
+        shapes = self.manager.list()
+        if not shapes:
+            print("No shapes")
+
+        for shape in shapes:
             print(shape)
 
     def delete(self, args):

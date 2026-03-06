@@ -32,8 +32,6 @@ class ShapeManager:
         return shape_created
 
     def list(self):
-        if not self.shapes:
-            return "No shapes"
         return self.shapes
 
     def delete(self, args):
