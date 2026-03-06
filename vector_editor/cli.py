@@ -1,0 +1,41 @@
+
+class CLI:
+    def __init__(self, manager):
+        self.manager = manager
+        self.commands = {
+            "create": self.create,
+            "list": self.list,
+            "delete": self.delete,
+            "exit": self.exit
+        }
+
+    def run(self):
+        while True:
+            command = input("> ").strip().split()
+
+            if not command:
+                continue
+
+            cmd = command[0]
+            args = command[1:]
+
+            handler = self.commands.get(cmd)
+
+            if handler is None:
+                print("Unknown command")
+                continue
+
+            handler(args)
+
+    def create(self, args):
+        return self.manager.add(args)
+
+    def list(self, args=None):
+        for shape in self.manager.list():
+            print(shape)
+
+    def delete(self, args):
+        return self.manager.delete(args)
+
+    def exit(self, args=None):
+        raise SystemExit
