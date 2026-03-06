@@ -19,12 +19,11 @@ class CLI:
             cmd = command[0]
             args = command[1:]
 
-            handler = self.commands.get(cmd)
+            handler = self.commands.get(cmd.lower())
 
             if handler is None:
                 print("Unknown command")
                 continue
-
             handler(args)
 
     def create(self, args):
@@ -35,8 +34,9 @@ class CLI:
         shapes = self.manager.list()
         if not shapes:
             print("No shapes")
+            return None
 
-        for shape in list(shapes.values()):
+        for shape in shapes.values():
             print(shape)
 
     def delete(self, args):

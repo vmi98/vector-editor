@@ -25,7 +25,7 @@ class Line(Shape):
         self.y2 = y2
 
     def __str__(self):
-        return f"{self.id}: Line(Start:x1={self.x1}, y1={self.y1}, End: x2={self.x2}, y2={self.y2})"
+        return f"{self.id}: Line(Start:x1={self.x1}, y1={self.y1}, End:x2={self.x2}, y2={self.y2})"
 
 
 class Square(Shape):
