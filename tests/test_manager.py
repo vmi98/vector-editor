@@ -39,6 +39,18 @@ def test_add_triangle(manager):
     assert 0 in manager.shapes
 
 
+def test_add_rectangle(manager):
+    shape = manager.add(["rectangle", "0", "0", "1", "0"])
+    assert str(shape) == "0: Rectangle(x=0.0, y=0.0,width=1.0, height=0.0)"
+    assert 0 in manager.shapes
+
+
+def test_add_oval(manager):
+    shape = manager.add(["oval", "0", "0", "1", "0"])
+    assert str(shape) == "0: Oval(x=0.0, y=0.0,radius_x=1.0, radius_y=0.0)"
+    assert 0 in manager.shapes
+
+
 def test_add_invalid_shape(manager):
     result = manager.add(["hexagon", "0", "0"])
     assert result == "Unknown shape"
