@@ -5,6 +5,11 @@ class Shape:
     def __init__(self, shape_id):
         self.id = shape_id
 
+    def to_dict(self):
+        data = self.__dict__.copy()
+        data["type"] = self.__class__.__name__.lower()
+        return data
+
     def __str__(self):
         raise NotImplementedError("Not implemented __str__")
 
@@ -31,6 +36,7 @@ class Line(Shape):
 
     def __str__(self):
         return f"{self.id}: Line(Start:x1={self.x1}, y1={self.y1}, End:x2={self.x2}, y2={self.y2})"
+
 
 @ShapeFactory.register("square", 3)
 class Square(Shape):

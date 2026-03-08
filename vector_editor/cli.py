@@ -5,7 +5,9 @@ class CLI:
             "create": self.create,
             "list": self.list,
             "delete": self.delete,
-            "exit": self.exit
+            "exit": self.exit,
+            "save": self.save,
+            "load": self.load
         }
 
     def run(self):
@@ -43,3 +45,9 @@ class CLI:
 
     def exit(self, args=None):
         raise SystemExit
+
+    def save(self, args):
+        print(self.manager.save(args))
+
+    def load(self, args):
+        print(self.manager.load(args))
