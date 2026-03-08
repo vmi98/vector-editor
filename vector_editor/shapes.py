@@ -64,3 +64,29 @@ class Triangle(Shape):
         return (f"{self.id}: Triangle(x1={self.x1}, y1={self.y1},"
                 f"x2={self.x2}, y2={self.y2},"
                 f"x3={self.x3}, y3={self.y3})")
+
+
+class Rectangle(Shape):
+    def __init__(self, x, y, width, height, shape_id):
+        super().__init__(shape_id)
+        self.x = x
+        self.y = y
+        self.width = width
+        self.height = height
+
+    def __str__(self):
+        return (f"{self.id}: Rectangle(x={self.x}, y={self.y},"
+                f"width={self.width}, height={self.height})")
+
+
+class Oval(Shape):
+    def __init__(self, x, y, radius_x, radius_y, shape_id):
+        super().__init__(shape_id)
+        self.x = x
+        self.y = y
+        self.radius_x = radius_x
+        self.radius_y = radius_y
+
+    def __str__(self):
+        return (f"{self.id}: Oval(x={self.x}, y={self.y},"
+                f"radius_x={self.radius_x}, radius_y={self.radius_y})")
