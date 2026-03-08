@@ -1,16 +1,14 @@
-from vector_editor.shapes import Point, Line, Square, Circle, Triangle
-
-
 class ShapeManager:
-    def __init__(self):
+    def __init__(self, factory):
         self.shapes = {}
         self.next_id = 0
+        self.factory = factory
 
     def _parse_args(self, args):
         try:
             return [float(arg) for arg in args]
-        except ValueError:
-            return None
+        except ValueError as e:
+            raise ValueError("Arguments must be numbers") from e
 
     def add(self, args):
         if not args:
@@ -18,26 +16,12 @@ class ShapeManager:
 
         id = self.next_id
         shape = args[0]
+
         try:
-            args = self._parse_args(args[1:])
-            if args is None:
-                return f"Invalid arguments for {shape}"
-
-            shapes = {"point": lambda: Point(args[0], args[1], id),
-                      "line": lambda: Line(args[0], args[1], args[2], args[3], id),
-                      "square": lambda: Square(args[0], args[1], args[2], id),
-                      "circle": lambda: Circle(args[0], args[1], args[2], id),
-                      "triangle": lambda: Triangle(args[0], args[1], args[2],
-                                                   args[3], args[4], args[5], id)}
-            constructor = shapes.get(shape.lower())
-
-            if constructor is None:
-                return "Unknown shape"
-
-            shape_created = constructor()
-
-        except IndexError:
-            return f"Missing arguments for {shape}. Check required parameters."
+            parsed_args = self._parse_args(args[1:])
+            shape_created = self.factory.create(shape, parsed_args, id)
+        except ValueError as e:
+            return str(e)
 
         self.shapes[id] = shape_created
         self.next_id += 1

@@ -1,10 +1,12 @@
 import pytest
 from vector_editor.manager import ShapeManager
+from vector_editor.factory import ShapeFactory
+import vector_editor.shapes
 
 
 @pytest.fixture
 def manager():
-    return ShapeManager()
+    return ShapeManager(factory=ShapeFactory)
 
 
 def test_add_point(manager):
@@ -44,7 +46,7 @@ def test_add_invalid_shape(manager):
 
 def test_add_missing_args(manager):
     result = manager.add(["circle", "0"])
-    assert "Missing arguments" in result or "Invalid arguments" in result
+    assert "circle expects 3 arguments" in result
 
 
 def test_delete_shape(manager):

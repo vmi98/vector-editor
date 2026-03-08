@@ -1,9 +1,11 @@
 from vector_editor.manager import ShapeManager
+from vector_editor.factory import ShapeFactory
 from vector_editor.cli import CLI
+import vector_editor.shapes
 
 
 def main():
-    manager = ShapeManager()
+    manager = ShapeManager(factory=ShapeFactory)
     cli = CLI(manager)
     cli.run()
 
