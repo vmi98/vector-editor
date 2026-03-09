@@ -21,6 +21,8 @@ python main.py
 - `create <shape> <params>` - создание фигуры.
 - `list` - вывод всех фигур в консоль с их ID.
 - `delete <id>` - удаление фигуры по ID.
+- `save <filename>` - сохранение всех фигур в файл (shapes.json - дефолтное имя файла)
+- `load <filename>` - загрузка фигур из файла (shapes.json - дефолтное имя файла)
 - `exit` - выход из программы.
 
 ## Поддерживаемые фигуры
@@ -32,7 +34,10 @@ python main.py
 | `square`   | `x y size`            | Квадрат с верхним левым углом `(x, y)` и длиной стороны `size` |
 | `circle`   | `x y radius`          | Круг с центром `(x, y)` и радиусом `radius`                    |
 | `triangle` | `x1 y1 x2 y2 x3 y3`   | Треугольник с вершинами `(x1, y1)`, `(x2, y2)`, `(x3, y3)`     |
-
+| `rectangle`| `x y width height`    | Прямоугольник с правым нижним углом `(x, y)`,                  |
+|            |                       |   высотой `height`  и  шириной `width`                         |
+| `oval`     |`x y radius_x radius_y`| Овал с центром `(x, y)` и радиусами малой `radius_x` и         |
+|            |                       |   большой осей `radius_y`                                      |
 ## Примеры использования
 ```
 > create point 1 2
