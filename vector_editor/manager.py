@@ -13,7 +13,7 @@ class ShapeManager:
 
     def add(self, args):
         if not args:
-            return "Missing shape type"
+            raise ValueError("Missing shape type")
 
         id = self.next_id
         shape = args[0]
@@ -22,7 +22,7 @@ class ShapeManager:
             parsed_args = self._parse_args(args[1:])
             shape_created = self.factory.create(shape, parsed_args, id)
         except ValueError as e:
-            return str(e)
+            raise ValueError(str(e))
 
         self.shapes[id] = shape_created
         self.next_id += 1
@@ -33,15 +33,15 @@ class ShapeManager:
 
     def delete(self, args):
         if not args:
-            return "Missing shape id"
+            raise ValueError("Missing shape id")
 
         try:
             shape_id = int(args[0])
         except ValueError:
-            return "Shape id must be an integer"
+            raise ValueError("Shape id must be an integer")
 
         if shape_id not in self.shapes:
-            return f"No shape with id {shape_id}"
+            raise ValueError(f"No shape with id {shape_id}")
         del self.shapes[shape_id]
         return f"Shape {shape_id} deleted"
 

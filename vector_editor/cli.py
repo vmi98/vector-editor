@@ -25,7 +25,10 @@ class CLI:
             if handler is None:
                 print("Unknown command")
                 continue
-            handler(args)
+            try:
+                handler(args)
+            except Exception as e:
+                print(e)
 
     def create(self, args):
         shape_created = self.manager.add(args)

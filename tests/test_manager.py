@@ -52,13 +52,17 @@ def test_add_oval(manager):
 
 
 def test_add_invalid_shape(manager):
-    result = manager.add(["hexagon", "0", "0"])
-    assert result == "Unknown shape"
+    with pytest.raises(ValueError) as exc:
+        manager.add(["hexagon", "0", "0"])
+
+    assert "Unknown shape" in str(exc.value)
 
 
 def test_add_missing_args(manager):
-    result = manager.add(["circle", "0"])
-    assert "circle expects 3 arguments" in result
+    with pytest.raises(ValueError) as exc:
+        manager.add(["circle", "0"])
+
+    assert "circle expects 3 arguments" in str(exc.value)
 
 
 def test_delete_shape(manager):
@@ -69,13 +73,17 @@ def test_delete_shape(manager):
 
 
 def test_delete_nonexistent(manager):
-    result = manager.delete(["999"])
-    assert result == "No shape with id 999"
+    with pytest.raises(ValueError) as exc:
+        manager.delete(["999"])
+
+    assert "No shape with id 999" in str(exc.value)
 
 
 def test_delete_invalid_id(manager):
-    result = manager.delete(["abc"])
-    assert result == "Shape id must be an integer"
+    with pytest.raises(ValueError) as exc:
+        manager.delete(["abc"])
+
+    assert "Shape id must be an integer" in str(exc.value)
 
 
 def test_list_shapes(manager):

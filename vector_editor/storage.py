@@ -11,7 +11,7 @@ class StorageManager:
             with open(filename, "w") as f:
                 json.dump(data, f, indent=2)
         except Exception as e:
-            return f"Save error: {e}"
+            raise RuntimeError(f"Save error: {e}")
 
         return f"Saved {len(data)} shapes to {filename}"
 
@@ -29,8 +29,9 @@ class StorageManager:
                 shape = ShapeFactory.create(shape_type, list(item.values()), shape_id)
                 shapes[shape_id] = shape
         except FileNotFoundError:
-            return f"File not found: {filename}"
+            raise FileNotFoundError(f"File not found: {filename}")
+
         except Exception as e:
-            return f"Load error: {e}"
+            raise RuntimeError(f"Load error: {e}")
 
         return shapes
