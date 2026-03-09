@@ -6,12 +6,10 @@ class StorageManager:
     @staticmethod
     def save(shapes, filename):
         try:
-            data = []
-            for shape in shapes.values():
-                data.append(shape.to_dict())
+            data = [shape.to_dict() for shape in shapes.values()]
 
             with open(filename, "w") as f:
-                json.dump(data, f)
+                json.dump(data, f, indent=2)
         except Exception as e:
             return f"Save error: {e}"
 
@@ -28,10 +26,7 @@ class StorageManager:
             for item in data:
                 shape_type = item.pop("type")
                 shape_id = item.pop("id")
-
-                args = [item[k] for k in sorted(item)]
-
-                shape = ShapeFactory.create(shape_type, args, shape_id)
+                shape = ShapeFactory.create(shape_type, list(item.values()), shape_id)
                 shapes[shape_id] = shape
         except FileNotFoundError:
             return f"File not found: {filename}"
